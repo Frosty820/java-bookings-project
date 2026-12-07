@@ -20,6 +20,27 @@ i was thinking for birthday party is put that if in the fianl receipt overide an
 
 the test values i want to print the different bookings so i guess i want the output to be like weddings then print the weddings and its info , then bdays print the bdays and their ingo.
 
+## OOP pillars and concepts I used
+
+### Encapsulation
+
+The fields in `bookings` are private and are accessed through getters. `Birthday` and `Wedding` also keep their own specialised fields private.
+
+### Abstraction
+
+`bookings` is an abstract class and declares the abstract `ReceiptPrice()` method. `Birthday` and `Wedding` provide their own implementations of that calculation.
+
+### Inheritance
+
+`Birthday` and `Wedding` extend `bookings`. Their constructors use `super(...)` to initialise the shared theme, guest count and price fields.
+
+### Polymorphism
+
+- **Overloading / static polymorphism:** `ReceiptPrice()` and `ReceiptPrice(int Vat)` have the same name but different parameter lists. The overloaded method is defined in `bookings`, although `Main` currently calls only the no-argument version.
+- **Overriding:** `Birthday` and `Wedding` override the no-argument `ReceiptPrice()` method with different calculations.
+- **Upcasting:** the `Birthday` and `Wedding` objects are stored in `bookings`-typed references and in an `ArrayList<bookings>`.
+- **Dynamic dispatch:** when the loop calls `ReceiptPrice()` through a `bookings` reference, the actual child's overridden method executes. This produces the different Birthday and Wedding final prices.
+
 ## Actual output
 
 Theme:Birthday
