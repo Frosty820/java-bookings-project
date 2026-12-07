@@ -34,14 +34,18 @@ The fields in `bookings` are private and are accessed through getters. `Birthday
 
 `Birthday` and `Wedding` extend `bookings`. Their constructors use `super(...)` to initialise the shared theme, guest count and price fields.
 
+### Interfaces
+
+`Chargeable` defines a contract requiring an integer `ReceiptPrice()` method. `bookings` implements `Chargeable`, while the concrete `Birthday` and `Wedding` classes satisfy the contract through their overridden methods. `Main` also demonstrates an interface-typed reference by assigning the Wedding object to a `Chargeable` reference and calling `ReceiptPrice()` through it. The interface supplies the contract, not the calculation; each concrete class supplies its own implementation.
+
 ### Polymorphism
 
 - **Overloading / static polymorphism:** `ReceiptPrice()` and `ReceiptPrice(int Vat)` have the same name but different parameter lists. The loop calls the no-argument version, while the two calls after the loop execute the one-argument overload for the Wedding and Birthday objects. This version returns the base price plus VAT and deliberately excludes the child-specific extra charges.
 - **Overriding:** `Birthday` and `Wedding` override the no-argument `ReceiptPrice()` method with different calculations.
-- **Upcasting:** the `Birthday` and `Wedding` objects are stored in `bookings`-typed references and in an `ArrayList<bookings>`.
-- **Dynamic dispatch:** when the loop calls `ReceiptPrice()` through a `bookings` reference, the actual child's overridden method executes. This produces the different Birthday and Wedding final prices.
+- **Upcasting:** the `Birthday` and `Wedding` objects are stored in `bookings`-typed references and in an `ArrayList<bookings>`. The interface demonstration additionally upcasts the Wedding object to `Chargeable`.
+- **Dynamic dispatch:** when a no-argument `ReceiptPrice()` call is made through a parent or interface reference, the actual child's overridden method executes. This produces the different Birthday and Wedding final prices.
 
-## Actual output
+## Actual output from the booking and overload calls
 
 Theme:Birthday
 GuestCount:15
@@ -60,3 +64,4 @@ Final Price with Vat and no extra charges :70
 - bookings.java
 - Birthday.java
 - Wedding.java
+- Chargeable.java

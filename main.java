@@ -20,5 +20,8 @@ public class main {
 
         System.out.println("Final Price with Vat and no extra charges :" + wedding1.ReceiptPrice(20));
         System.out.println("Final Price with Vat and no extra charges :" + bday1.ReceiptPrice(20));
+
+        Chargeable c = wedding1;
+        System.out.println("Interfaced wedding price:" + c.ReceiptPrice());
     }
 }

@@ -1,4 +1,4 @@
-public abstract class bookings {
+public abstract class bookings implements Chargeable {
 
     private String theme;
     private int guestNo;
