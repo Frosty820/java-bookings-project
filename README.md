@@ -36,7 +36,7 @@ The fields in `bookings` are private and are accessed through getters. `Birthday
 
 ### Polymorphism
 
-- **Overloading / static polymorphism:** `ReceiptPrice()` and `ReceiptPrice(int Vat)` have the same name but different parameter lists. The overloaded method is defined in `bookings`, although `Main` currently calls only the no-argument version.
+- **Overloading / static polymorphism:** `ReceiptPrice()` and `ReceiptPrice(int Vat)` have the same name but different parameter lists. The loop calls the no-argument version, while the two calls after the loop execute the one-argument overload for the Wedding and Birthday objects. This version returns the base price plus VAT and deliberately excludes the child-specific extra charges.
 - **Overriding:** `Birthday` and `Wedding` override the no-argument `ReceiptPrice()` method with different calculations.
 - **Upcasting:** the `Birthday` and `Wedding` objects are stored in `bookings`-typed references and in an `ArrayList<bookings>`.
 - **Dynamic dispatch:** when the loop calls `ReceiptPrice()` through a `bookings` reference, the actual child's overridden method executes. This produces the different Birthday and Wedding final prices.
@@ -45,11 +45,14 @@ The fields in `bookings` are private and are accessed through getters. `Birthday
 
 Theme:Birthday
 GuestCount:15
-Final Price:150
+Final Price without Vat:150
 
 Theme:Wedding
 GuestCount:100
-Final Price:1280
+Final Price without Vat:1280
+
+Final Price with Vat and no extra charges :1020
+Final Price with Vat and no extra charges :70
 
 ## Files
 

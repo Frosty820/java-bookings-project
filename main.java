@@ -15,7 +15,10 @@ public class main {
         for (bookings d : system) {
             System.out.println("Theme:" + d.getTheme());
             System.out.println("GuestCount:" + d.getGuestNo());
-            System.out.println("Final Price:" + d.ReceiptPrice());
+            System.out.println("Final Price without Vat:" + d.ReceiptPrice());
         }
+
+        System.out.println("Final Price with Vat and no extra charges :" + wedding1.ReceiptPrice(20));
+        System.out.println("Final Price with Vat and no extra charges :" + bday1.ReceiptPrice(20));
     }
 }
